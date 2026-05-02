@@ -1,0 +1,148 @@
+Project Name: SilverCircle AI
+Document Status: Draft for Brainstorming
+Target Event: Azure AI Hackathon (Idea Stage & MVP)
+
+1. Executive Summary
+1.1 Vision
+Enable seniors to live independently with dignity through proactive, context-aware AI wellness support, while providing families with ultimate peace of mind.
+
+1.2 Mission
+Reduce preventable health risks and combat elderly loneliness by combining medication adherence, emotional wellbeing tracking, and physical activity monitoring into a single, intuitive AI companion.
+
+1.3 Hackathon MVP Goal
+Deliver a working proof-of-concept demonstrating a multimodal conversational AI agent that actively monitors a senior's health metrics and mood, triggering actionable alerts to a functional caregiver dashboard.
+
+2. Problem Statement & Market Opportunity
+2.1 Core Problems
+Medication Non-Adherence: Missed schedules lead to severe, preventable health declines.
+
+Social Isolation: Lack of daily interaction accelerates cognitive decline and severe depression.
+
+Unnoticed Physical Decline: Gradual drops in physical activity go unnoticed until a major health event occurs.
+
+Caregiver Blind Spots: Families lack real-time visibility into the daily wellbeing of their elderly relatives living alone.
+
+2.2 Target Users
+Primary User (The Senior): 65+ living independently. Requires a zero-learning-curve interface.
+
+Secondary User (The Caregiver): Adult children or professional aides needing asynchronous, real-time updates.
+
+2.3 Business Model (Hackathon Pitch)
+B2B2C: Partnering with local hospitals or insurance providers to subsidize the platform, reducing hospital readmission rates.
+
+Localization: MVP will support both English and Thai to capture local family dynamics and demonstrate multi-language NLP capabilities.
+
+3. Core Features (MVP Scope)
+3.1 Context-Aware AI Companion
+Natural Conversation: Free-flowing voice and text interactions.
+
+Conversational Memory: AI remembers past ailments, family members, and previous conversations to build rapport.
+
+Proactive Engagement: AI initiates daily check-ins ("Good morning! How did you sleep?") rather than waiting for commands.
+
+3.2 Medication & Activity Management
+Smart Scheduling: Voice and UI prompts for daily medications.
+
+Inactivity Detection: Time-based triggers prompting light movement or hydration.
+
+Adherence Logging: Confirmed intakes are pushed directly to the central database.
+
+3.3 Agentic Health & Mood Monitoring
+Sentiment Extraction: Analyzes conversation transcripts to classify mood (Normal, Low, Distress).
+
+Entity Recognition: Extracts physical complaints (e.g., "my back hurts") from casual chats.
+
+Wearable Simulation: Ingests mock data (Heart Rate, Steps) to trigger physical activity alerts.
+
+3.4 Caregiver Command Center
+Real-time Dashboard: Displays daily medication adherence, mood trends, and activity summaries.
+
+Escalation Alerts: Push notifications for missed medications (>1), severe negative sentiment, or abnormal inactivity.
+
+4. System Architecture & Tech Stack
+This architecture utilizes an agentic workflow, routing tasks between specialized Azure AI services via a Node.js backend to ensure scalability and speed.
+
+4.1 Frontend Clients
+Senior Interface: React / Next.js (Web app designed for tablets with high-contrast, oversized UI elements).
+
+Caregiver Dashboard: React / Next.js (Data-heavy web portal).
+
+4.2 Backend & Orchestration
+Core Server: Node.js / FastAPI.
+
+AI Orchestration: Microsoft Semantic Kernel to manage tool calling, memory retrieval, and agent routing.
+
+4.3 Microsoft Azure Infrastructure
+Azure OpenAI Service (GPT-4o mini): Core conversational engine.
+
+Azure AI Speech: Neural TTS for empathetic voice output; robust STT for senior voice input.
+
+Azure AI Language: Sentiment analysis and health-entity extraction.
+
+Azure Cosmos DB (for NoSQL): Stores user profiles, logs, and utilizes Vector Search for the AI's conversational memory.
+
+Azure Functions: Serverless cron jobs for scheduled medication reminders.
+
+Azure IoT Hub: Ingests simulated wearable telemetry data.
+
+Azure App Service: Hosting and deployment.
+
+5. User Flows
+5.1 The Senior's Daily Loop
+Trigger: Azure Function fires at 8:00 AM.
+
+Prompt: App emits a pleasant chime and uses Azure TTS: "Good morning! It's time for your blood pressure medication."
+
+Interaction: Senior replies via voice: "Done, but I'm feeling a bit lonely today."
+
+Processing:
+
+Node.js backend logs medication as 'Taken'.
+
+Azure AI Language flags sentiment as 'Low Mood'.
+
+Semantic Kernel retrieves memory: "I understand. Have you thought about calling your daughter this afternoon?"
+
+Logging: Data is pushed to Cosmos DB for the caregiver view.
+
+5.2 The Caregiver's Flow
+Login: Caregiver opens the dashboard.
+
+Review: Sees a green checkmark for morning meds, but a yellow warning flag for "Low Mood".
+
+Action: Caregiver calls the senior directly, utilizing the early warning system before the senior's mental state deteriorates.
+
+6. Success Metrics for the Demo
+6.1 Technical Validation
+End-to-end latency from voice input to AI voice response is < 2 seconds.
+
+Semantic Kernel correctly routes memory retrieval vs. standard conversation.
+
+Cosmos DB accurately syncs the senior app state with the caregiver dashboard in real-time.
+
+6.2 Pitch Validation (The "Wow" Factor)
+The AI successfully demonstrates empathy and memory during the live pitch.
+
+The architecture clearly highlights Azure's enterprise-grade security and AI capabilities.
+
+7. 1-Week Hackathon Execution Plan
+Day 1: System Architecture lock-in & Azure resource provisioning.
+
+Day 2: Node.js Backend API setup (Auth, User/Medication routes) & Cosmos DB schema.
+
+Day 3: Semantic Kernel integration & Azure OpenAI prompt engineering.
+
+Day 4: Frontend UI (Senior App + Caregiver Dashboard).
+
+Day 5: Azure AI Speech integration & mock wearable data scripts (IoT Hub).
+
+Day 6: End-to-end testing, bug fixing, and hardcoding safety nets for the live demo.
+
+Day 7: Pitch deck finalizing & Demo recording.
+
+8. Out of Scope (For MVP)
+Real smartwatch/hardware integration (strictly simulated).
+
+Medical-grade diagnostics or HIPAA compliance protocols.
+
+Native iOS/Android apps (Progressive Web App only).

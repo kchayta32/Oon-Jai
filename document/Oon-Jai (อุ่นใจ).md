@@ -2,7 +2,7 @@
 
 # **📄 เอกสารนำเสนอโครงการ (Pitch Document)**
 
-**ชื่อโครงการ:** Oon-Jai (อุ่นใจ) \- Sovereign AI Companion for Thai Seniors
+**ชื่อโครงการ:** อุ่นขวัญ (Aun-Kwan) - Sovereign AI Companion for Thai Seniors
 
 **ทีมพัฒนา:** Group 8
 
