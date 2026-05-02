@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>อุ่นใจ - Home Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#1a1c1c",
+                      "text-primary": "#201F1E",
+                      "outline": "#717783",
+                      "on-primary": "#ffffff",
+                      "secondary": "#006e06",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#2f3130",
+                      "on-secondary-fixed": "#002200",
+                      "on-tertiary-fixed": "#3b0900",
+                      "tertiary-fixed": "#ffdbd1",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "on-background": "#1a1c1c",
+                      "on-primary-fixed-variant": "#004883",
+                      "secondary-container": "#91f77e",
+                      "surface-tint": "#0060ab",
+                      "primary-container": "#0078d4",
+                      "on-secondary-container": "#007306",
+                      "tertiary": "#af2e00",
+                      "success-green": "#107C10",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#da3c03",
+                      "surface-container-low": "#f4f3f2",
+                      "surface": "#faf9f8",
+                      "on-primary-container": "#ffffff",
+                      "on-surface-variant": "#404752",
+                      "emergency-red": "#D83B01",
+                      "on-secondary-fixed-variant": "#005303",
+                      "user-chat-bubble": "#E1F5FE",
+                      "primary-fixed-dim": "#a3c9ff",
+                      "background": "#faf9f8",
+                      "azure-bg": "#0078D4",
+                      "outline-variant": "#c0c7d4",
+                      "inverse-on-surface": "#f1f0ef",
+                      "surface-container": "#efeeed",
+                      "surface-dim": "#dadad9",
+                      "error": "#ba1a1a",
+                      "primary-fixed": "#d3e3ff",
+                      "surface-container-highest": "#e3e2e1",
+                      "on-tertiary-fixed-variant": "#872100",
+                      "primary": "#005faa",
+                      "on-tertiary": "#ffffff",
+                      "surface-card": "#FFFFFF",
+                      "surface-bright": "#faf9f8",
+                      "on-primary-fixed": "#001c39",
+                      "tertiary-fixed-dim": "#ffb5a0",
+                      "surface-container-high": "#e9e8e7",
+                      "secondary-fixed": "#94fa81",
+                      "secondary-fixed-dim": "#79dd68",
+                      "inverse-primary": "#a3c9ff",
+                      "surface-variant": "#e3e2e1",
+                      "on-tertiary-container": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "card-padding": "32px",
+                      "unit": "8px",
+                      "container-margin": "24px",
+                      "touch-target-min": "56px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-text-primary min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 border-b-2 bg-white dark:bg-slate-950 text-blue-600 dark:text-blue-400 font-inter text-2xl font-bold tracking-tight border-b-2 border-slate-100 dark:border-slate-800 shadow-sm flex justify-between items-center w-full px-6 py-4 h-20 sticky z-40">
+<div class="flex items-center gap-4">
+<img alt="Avatar" class="w-12 h-12 rounded-full object-cover" data-alt="A close up portrait of a kind elderly asian woman smiling warmly. She has short silver hair and is wearing a soft pastel blouse. The lighting is soft and natural, emphasizing a gentle, approachable, and trustworthy mood. The background is slightly blurred with soft warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5ZDr_i5P28iDQz8-Fgx--YZyhqj9UFbCg7hP5V9rF55LU4qUj9PGgBoHluNhSUFwhsCPo8uc6UfqEwXcOR9-3rDFTnZCQ7Z7MxY-_eYGjhLoG8kjvHBP3rPAs3Sm_83fY6kSnYmKMZ1ottBwb4gQwB7ark2fWh58oofrDzj0kt0P4bZ5NUNg8XcFsNWtwvhgurJeJ64UGdxLh-Snp5Ojdy3TyE91rv--e8O-yIWWlyyiMiQR4fkth-jBBueX1altHekwkuvBWnq0"/>
+<h1 class="text-3xl font-black text-blue-700 dark:text-blue-400">สวัสดีค่ะ คุณยายสมศรี</h1>
+</div>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors p-2 rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[32px]">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-3xl mx-auto px-container-margin py-8 flex flex-col gap-8">
+<!-- Primary Action: Start Chat -->
+<section class="flex justify-center">
+<button class="bg-azure-bg text-on-primary w-full md:w-3/4 py-6 rounded-2xl flex flex-col items-center justify-center gap-3 shadow-[0_8px_16px_rgba(0,120,212,0.2)] hover:bg-primary-fixed-variant transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[64px] fill">chat_bubble</span>
+<span class="font-headline-lg text-headline-lg">เริ่มคุยกันเลย</span>
+</button>
+</section>
+<!-- Today's Schedule -->
+<section class="flex flex-col gap-4">
+<h2 class="font-headline-md text-headline-md text-text-primary mb-2">ตารางวันนี้</h2>
+<!-- Task Card 1 -->
+<div class="bg-surface-card p-card-padding rounded-2xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[40px] text-primary">pill</span>
+</div>
+<span class="font-body-lg text-body-lg">ยาก่อนอาหารเช้า</span>
+</div>
+<button class="w-[72px] h-[72px] bg-success-green rounded-full flex items-center justify-center shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-[40px]">check</span>
+</button>
+</div>
+<!-- Task Card 2 -->
+<div class="bg-surface-card p-card-padding rounded-2xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[40px] text-primary">local_drink</span>
+</div>
+<span class="font-body-lg text-body-lg">ดื่มน้ำแก้วที่ 3</span>
+</div>
+<button class="w-[72px] h-[72px] bg-surface-container-high rounded-full flex items-center justify-center shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant text-[40px]">check</span>
+</button>
+</div>
+<!-- Task Card 3 -->
+<div class="bg-surface-card p-card-padding rounded-2xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[40px] text-primary">directions_walk</span>
+</div>
+<span class="font-body-lg text-body-lg">ออกกำลังกายเบาๆ</span>
+</div>
+<button class="w-[72px] h-[72px] bg-surface-container-high rounded-full flex items-center justify-center shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant text-[40px]">check</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (SOS) -->
+<button class="fixed bottom-28 right-6 w-[80px] h-[80px] bg-emergency-red rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(216,59,1,0.4)] active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-on-primary text-[40px] fill">emergency</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-[32px] border-t-2 bg-white dark:bg-slate-950 text-blue-600 dark:text-blue-400 font-inter text-lg font-bold border-t-2 border-slate-100 dark:border-slate-800 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8">
+<button class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 rounded-2xl px-6 py-3 min-w-[100px] tap-highlight-transparent active:opacity-80 transition-all">
+<span class="material-symbols-outlined text-[32px] fill">home</span>
+<span>หน้าหลัก</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-6 py-3 hover:text-blue-700 dark:hover:text-blue-300 tap-highlight-transparent active:opacity-80 transition-all">
+<span class="material-symbols-outlined text-[32px]">chat_bubble</span>
+<span>พูดคุย</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-6 py-3 hover:text-blue-700 dark:hover:text-blue-300 tap-highlight-transparent active:opacity-80 transition-all">
+<span class="material-symbols-outlined text-[32px]">analytics</span>
+<span>รายงาน</span>
+</button>
+</nav>
+</body></html>

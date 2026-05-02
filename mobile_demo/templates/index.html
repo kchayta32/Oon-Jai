@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>อุ่นใจ - AI Elder Care Companion</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "text-primary": "#201F1E",
+                        "outline": "#717783",
+                        "on-primary": "#ffffff",
+                        "secondary": "#006e06",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2f3130",
+                        "on-secondary-fixed": "#002200",
+                        "on-tertiary-fixed": "#3b0900",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-background": "#1a1c1c",
+                        "on-primary-fixed-variant": "#004883",
+                        "secondary-container": "#91f77e",
+                        "surface-tint": "#0060ab",
+                        "primary-container": "#0078d4",
+                        "on-secondary-container": "#007306",
+                        "tertiary": "#af2e00",
+                        "success-green": "#107C10",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#da3c03",
+                        "surface-container-low": "#f4f3f2",
+                        "surface": "#faf9f8",
+                        "on-primary-container": "#ffffff",
+                        "on-surface-variant": "#404752",
+                        "emergency-red": "#D83B01",
+                        "on-secondary-fixed-variant": "#005303",
+                        "user-chat-bubble": "#E1F5FE",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "background": "#faf9f8",
+                        "azure-bg": "#0078D4",
+                        "outline-variant": "#c0c7d4",
+                        "inverse-on-surface": "#f1f0ef",
+                        "surface-container": "#efeeed",
+                        "surface-dim": "#dadad9",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#d3e3ff",
+                        "surface-container-highest": "#e3e2e1",
+                        "on-tertiary-fixed-variant": "#872100",
+                        "primary": "#005faa",
+                        "on-tertiary": "#ffffff",
+                        "surface-card": "#FFFFFF",
+                        "surface-bright": "#faf9f8",
+                        "on-primary-fixed": "#001c39",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "surface-container-high": "#e9e8e7",
+                        "secondary-fixed": "#94fa81",
+                        "secondary-fixed-dim": "#79dd68",
+                        "inverse-primary": "#a3c9ff",
+                        "surface-variant": "#e3e2e1",
+                        "on-tertiary-container": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "card-padding": "32px",
+                        "unit": "8px",
+                        "container-margin": "24px",
+                        "touch-target-min": "56px"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', 'Segoe UI', 'Leelawadee UI', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        .page-content { display: none; }
+        .page-content.active { display: flex; }
+    </style>
+</head>
+<body class="bg-surface text-text-primary min-h-screen flex flex-col antialiased">
+
+    <!-- TopAppBar -->
+    <header class="bg-white border-b border-slate-100 shadow-sm flex justify-between items-center w-full px-6 py-4 h-20 sticky top-0 z-40">
+        <div class="flex items-center gap-4">
+            <img alt="Avatar" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5ZDr_i5P28iDQz8-Fgx--YZyhqj9UFbCg7hP5V9rF55LU4qUj9PGgBoHluNhSUFwhsCPo8uc6UfqEwXcOR9-3rDFTnZCQ7Z7MxY-_eYGjhLoG8kjvHBP3rPAs3Sm_83fY6kSnYmKMZ1ottBwb4gQwB7ark2fWh58oofrDzj0kt0P4bZ5NUNg8XcFsNWtwvhgurJeJ64UGdxLh-Snp5Ojdy3TyE91rv--e8O-yIWWlyyiMiQR4fkth-jBBueX1altHekwkuvBWnq0"/>
+            <h1 class="text-2xl font-black text-blue-700">สวัสดีค่ะ คุณยายสมศรี</h1>
+        </div>
+        <button class="text-slate-500 p-2 rounded-full hover:bg-slate-50">
+            <span class="material-symbols-outlined">settings</span>
+        </button>
+    </header>
+
+    <!-- Page: Home -->
+    <main id="page-home" class="page-content active flex-col max-w-3xl mx-auto w-full px-container-margin py-8 gap-8 pb-32">
+        <section class="flex justify-center">
+            <button onclick="switchPage('chat')" class="bg-azure-bg text-on-primary w-full md:w-3/4 py-8 rounded-2xl flex flex-col items-center justify-center gap-3 shadow-lg hover:bg-blue-600 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-6xl fill">chat_bubble</span>
+                <span class="text-xl font-bold">เริ่มคุยกับอุ่นใจ</span>
+            </button>
+        </section>
+
+        <section class="flex flex-col gap-4">
+            <h2 class="text-2xl font-bold text-text-primary mb-2">ตารางวันนี้</h2>
+            <div class="bg-surface-card p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-slate-100 rounded-xl flex items-center justify-center text-blue-600">
+                        <span class="material-symbols-outlined text-3xl">pill</span>
+                    </div>
+                    <span class="text-lg font-medium">ยาก่อนอาหารเช้า</span>
+                </div>
+                <button onclick="this.classList.toggle('bg-success-green'); this.classList.toggle('bg-slate-100')" class="w-14 h-14 bg-success-green rounded-full flex items-center justify-center shadow-md active:scale-95 transition-all">
+                    <span class="material-symbols-outlined text-white text-3xl">check</span>
+                </button>
+            </div>
+            <div class="bg-surface-card p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-slate-100 rounded-xl flex items-center justify-center text-blue-600">
+                        <span class="material-symbols-outlined text-3xl">local_drink</span>
+                    </div>
+                    <span class="text-lg font-medium">ดื่มน้ำแก้วที่ 3</span>
+                </div>
+                <button onclick="this.classList.toggle('bg-success-green'); this.classList.toggle('bg-slate-100')" class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center shadow-sm active:scale-95 transition-all">
+                    <span class="material-symbols-outlined text-slate-400 text-3xl">check</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Page: Chat -->
+    <main id="page-chat" class="page-content flex-col w-full max-w-3xl mx-auto pb-64">
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+            <div class="flex flex-col items-start gap-2 w-11/12">
+                <div class="flex items-end gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white shadow-sm flex-shrink-0">
+                        <span class="material-symbols-outlined fill">smart_toy</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-bl-none p-4 shadow-sm">
+                        <p class="text-lg text-text-primary">สวัสดีค่ะคุณยาย วันนี้เป็นอย่างไรบ้างคะ? อุ่นใจพร้อมดูแลคุณยายแล้วค่ะ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-24 left-0 w-full bg-white/90 backdrop-blur-md border-t border-slate-200 px-4 py-6 z-30">
+            <div class="max-w-3xl mx-auto flex flex-col items-center gap-4">
+                <button id="mic-btn" onclick="startVoice()" class="w-20 h-20 bg-primary rounded-full shadow-lg flex items-center justify-center text-white active:scale-90 transition-all">
+                    <span class="material-symbols-outlined text-4xl fill" id="mic-icon">mic</span>
+                </button>
+                <span class="font-semibold text-blue-700" id="voice-status">กดเพื่อพูดกับอุ่นใจ</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Page: Report -->
+    <main id="page-report" class="page-content flex-col max-w-3xl mx-auto w-full px-container-margin py-8 gap-8 pb-32">
+        <h2 class="text-2xl font-bold text-text-primary">วิเคราะห์แนวโน้มสุขภาพ</h2>
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col gap-6">
+            <div id="analysis-result" class="text-lg text-slate-600 leading-relaxed italic">
+                กดปุ่มวิเคราะห์เพื่อดูข้อมูลสรุปสุขภาพของคุณยายจากความทรงจำของอุ่นใจ...
+            </div>
+            <button onclick="analyzeHealth()" class="bg-azure-bg text-white py-4 rounded-xl font-bold shadow-md active:scale-95 transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined fill">analytics</span>
+                วิเคราะห์สุขภาพตอนนี้
+            </button>
+        </div>
+    </main>
+
+    <!-- Floating SOS -->
+    <button class="fixed right-6 bottom-28 z-40 bg-emergency-red text-white rounded-full p-4 shadow-xl flex items-center gap-2 active:scale-95 transition-all">
+        <span class="material-symbols-outlined fill">emergency</span>
+        <span class="font-bold">ขอความช่วยเหลือ</span>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-white border-t border-slate-100 shadow-lg flex justify-around items-center px-4 py-3 pb-8">
+        <button onclick="switchPage('home')" id="nav-home" class="flex flex-col items-center justify-center text-blue-700 rounded-2xl px-6 py-2 active:opacity-80 transition-all">
+            <span class="material-symbols-outlined fill">home</span>
+            <span class="text-sm font-bold">หน้าหลัก</span>
+        </button>
+        <button onclick="switchPage('chat')" id="nav-chat" class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 active:opacity-80 transition-all">
+            <span class="material-symbols-outlined">chat_bubble</span>
+            <span class="text-sm font-bold">พูดคุย</span>
+        </button>
+        <button onclick="switchPage('report')" id="nav-report" class="flex flex-col items-center justify-center text-slate-400 px-6 py-2 active:opacity-80 transition-all">
+            <span class="material-symbols-outlined">analytics</span>
+            <span class="text-sm font-bold">รายงาน</span>
+        </button>
+    </nav>
+
+    <script>
+        const USER_ID = "user_001";
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            
+            ['home', 'chat', 'report'].forEach(id => {
+                const el = document.getElementById('nav-' + id);
+                if(id === pageId) {
+                    el.classList.remove('text-slate-400');
+                    el.classList.add('text-blue-700');
+                } else {
+                    el.classList.add('text-slate-400');
+                    el.classList.remove('text-blue-700');
+                }
+            });
+        }
+
+        async function analyzeHealth() {
+            const resDiv = document.getElementById('analysis-result');
+            resDiv.innerText = "อุ่นใจกำลังวิเคราะห์ข้อมูล...";
+            try {
+                const res = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ user_id: USER_ID })
+                });
+                const data = await res.json();
+                resDiv.innerText = data.analysis;
+            } catch (e) {
+                resDiv.innerText = "เกิดข้อผิดพลาดในการวิเคราะห์";
+            }
+        }
+
+        function addMessage(role, text) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = role === 'user' ? 'flex flex-col items-end gap-2 w-11/12 self-end' : 'flex flex-col items-start gap-2 w-11/12';
+            
+            const inner = document.createElement('div');
+            inner.className = 'flex items-end gap-3 ' + (role === 'user' ? 'flex-row-reverse' : '');
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'w-10 h-10 rounded-full flex items-center justify-center shadow-sm flex-shrink-0 ' + (role === 'user' ? 'bg-slate-300' : 'bg-blue-500 text-white');
+            avatar.innerHTML = role === 'user' ? '<span class="material-symbols-outlined">person</span>' : '<span class="material-symbols-outlined fill">smart_toy</span>';
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'p-4 shadow-sm rounded-2xl ' + (role === 'user' ? 'bg-user-chat-bubble border border-blue-200 rounded-br-none' : 'bg-white border border-slate-200 rounded-bl-none');
+            bubble.innerHTML = '<p class="text-lg text-text-primary">' + text + '</p>';
+            
+            inner.appendChild(avatar);
+            inner.appendChild(bubble);
+            div.appendChild(inner);
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        async function startVoice() {
+            const status = document.getElementById('voice-status');
+            const icon = document.getElementById('mic-icon');
+            
+            status.innerText = "กำลังฟัง... (กรุณาพูด)";
+            icon.classList.add('animate-bounce');
+
+            const text = prompt("จำลองเสียงพูด: กรุณาพิมพ์ข้อความที่คุณต้องการพูด");
+            
+            status.innerText = "ส่งข้อมูล...";
+            icon.classList.remove('animate-bounce');
+
+            if (text) {
+                addMessage('user', text);
+                try {
+                    const res = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ user_id: USER_ID, text: text })
+                    });
+                    const data = await res.json();
+                    addMessage('assistant', data.response);
+                } catch (e) {
+                    addMessage('assistant', "ขอโทษค่ะ อุ่นใจขัดข้องชั่วคราว ลองใหม่อีกครั้งนะคะ");
+                }
+            }
+            status.innerText = "กดเพื่อพูดกับอุ่นใจ";
+        }
+    </script>
+</body>
+</html>

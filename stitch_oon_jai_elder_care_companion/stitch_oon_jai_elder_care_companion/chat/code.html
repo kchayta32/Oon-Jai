@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>อุ่นใจ - พูดคุย</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "text-primary": "#201F1E",
+                        "outline": "#717783",
+                        "on-primary": "#ffffff",
+                        "secondary": "#006e06",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2f3130",
+                        "on-secondary-fixed": "#002200",
+                        "on-tertiary-fixed": "#3b0900",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-background": "#1a1c1c",
+                        "on-primary-fixed-variant": "#004883",
+                        "secondary-container": "#91f77e",
+                        "surface-tint": "#0060ab",
+                        "primary-container": "#0078d4",
+                        "on-secondary-container": "#007306",
+                        "tertiary": "#af2e00",
+                        "success-green": "#107C10",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#da3c03",
+                        "surface-container-low": "#f4f3f2",
+                        "surface": "#faf9f8",
+                        "on-primary-container": "#ffffff",
+                        "on-surface-variant": "#404752",
+                        "emergency-red": "#D83B01",
+                        "on-secondary-fixed-variant": "#005303",
+                        "user-chat-bubble": "#E1F5FE",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "background": "#faf9f8",
+                        "azure-bg": "#0078D4",
+                        "outline-variant": "#c0c7d4",
+                        "inverse-on-surface": "#f1f0ef",
+                        "surface-container": "#efeeed",
+                        "surface-dim": "#dadad9",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#d3e3ff",
+                        "surface-container-highest": "#e3e2e1",
+                        "on-tertiary-fixed-variant": "#872100",
+                        "primary": "#005faa",
+                        "on-tertiary": "#ffffff",
+                        "surface-card": "#FFFFFF",
+                        "surface-bright": "#faf9f8",
+                        "on-primary-fixed": "#001c39",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "surface-container-high": "#e9e8e7",
+                        "secondary-fixed": "#94fa81",
+                        "secondary-fixed-dim": "#79dd68",
+                        "inverse-primary": "#a3c9ff",
+                        "surface-variant": "#e3e2e1",
+                        "on-tertiary-container": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "card-padding": "32px",
+                        "unit": "8px",
+                        "container-margin": "24px",
+                        "touch-target-min": "56px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["20px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "label-lg": ["16px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["28px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-text-primary min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-950 text-blue-600 dark:text-blue-400 font-inter text-2xl font-bold tracking-tight text-3xl font-black text-blue-700 dark:text-blue-400 docked full-width top-0 border-b-2 border-b-2 border-slate-100 dark:border-slate-800 shadow-sm flex justify-between items-center w-full px-6 py-4 h-20 sticky z-40">
+<div class="flex items-center gap-4">
+<img alt="Elderly User Profile Avatar" class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="A portrait photograph of a friendly elderly woman with silver hair, smiling warmly. The lighting is soft and natural, emphasizing a gentle, approachable mood. The color palette features neutral and soft blue tones, perfectly aligned with a professional, calming digital aesthetic. High quality, realistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8SB2AvmZehb7GVPSSJEu7tv7eAAkRcLCgcBe1I9FfVRiKEgqS4I8Tb5_hbZjbtHqxz33jcV20MD6N9k4cJ2QUN5ORVIuCXxRafzojdNrcIhr64q_DkDVKpnAvDOUdiQ1uZjaNDqEJ1N5SG3j1GkNLice8-edt_Iv3RdmQwiKyvDgBaj15R4hUVQdfcXpZurRsnV0YT6q8ddbMVRuoE1qJVfdSMF-7HL0OC-JLaitKEQWFIB4hDT35bgaxiFy5a5B-XPDMAkVYo5M"/>
+<h1 class="font-headline-lg text-headline-lg text-primary">อุ่นใจ</h1>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-50 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</header>
+<!-- Main Chat Canvas -->
+<main class="flex-1 overflow-y-auto px-container-margin py-8 flex flex-col gap-6 max-w-3xl mx-auto w-full pb-48">
+<!-- AI Message -->
+<div class="flex flex-col items-start gap-2 w-11/12 md:w-4/5">
+<div class="flex items-end gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="bg-surface-card border border-outline-variant rounded-2xl rounded-bl-none p-6 shadow-sm">
+<p class="font-body-lg text-body-lg text-text-primary">สวัสดีครับคุณยาย วันนี้รู้สึกเป็นอย่างไรบ้างครับ?</p>
+</div>
+</div>
+<span class="text-sm text-outline ml-14">10:00 น.</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end gap-2 w-11/12 md:w-4/5 self-end">
+<div class="flex items-end gap-3 flex-row-reverse">
+<img alt="User Avatar" class="w-10 h-10 rounded-full object-cover shadow-sm flex-shrink-0" data-alt="A portrait photograph of a friendly elderly woman with silver hair, smiling warmly. The lighting is soft and natural, emphasizing a gentle, approachable mood. The color palette features neutral and soft blue tones, perfectly aligned with a professional, calming digital aesthetic. High quality, realistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhTnvIyNqGg2kz39dTTuh7DFO9O531R_XUmgUBkSwiCol5CCMrKE2gNOt2EQI425O-gTaXKGzk-WPYD8RLpjRKCG20A-fP_HB0GdUoxjR1pZKYmGk5dJB7e6C0jLw2EAJ4RK-3_fu7WIYYNo4C1dNA2TnL6zNd4OSU5bK1_ygPr-0wZ-OYx83fjrbDYeDIqyzZ1sV2bc3dPjz6K7MtMuAwc-t8gmlaDD-WsmtBgQEXWDH5ih-Nk1Rh_oTJ6Oa3JPLWTlDfWLnPDXE"/>
+<div class="bg-user-chat-bubble border border-primary-fixed-dim rounded-2xl rounded-br-none p-6 shadow-sm">
+<p class="font-body-lg text-body-lg text-text-primary">รู้สึกปวดหลังนิดหน่อยจ้ะ</p>
+</div>
+</div>
+<span class="text-sm text-outline mr-14">10:02 น.</span>
+</div>
+</main>
+<!-- Floating SOS Button -->
+<button class="fixed right-6 bottom-32 z-40 bg-emergency-red text-white rounded-full p-4 shadow-lg flex items-center gap-2 hover:bg-tertiary-container active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-label-lg text-label-lg">ขอความช่วยเหลือ</span>
+</button>
+<!-- Voice Input Area -->
+<div class="fixed bottom-24 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-surface-container-highest px-4 py-4 z-30">
+<div class="max-w-3xl mx-auto flex flex-col items-center gap-4">
+<button class="w-20 h-20 bg-primary rounded-full shadow-lg flex flex-col items-center justify-center text-white active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<span class="font-label-lg text-label-lg text-primary">กดเพื่อพูด</span>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="bg-white dark:bg-slate-950 text-blue-600 dark:text-blue-400 font-inter text-lg font-bold text-blue-700 dark:text-blue-400 fixed bottom-0 w-full z-50 rounded-t-[32px] border-t-2 border-t-2 border-slate-100 dark:border-slate-800 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 md:hidden">
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-6 py-3 hover:text-blue-700 dark:hover:text-blue-300 tap-highlight-transparent active:opacity-80 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-lg text-label-lg mt-1">หน้าหลัก</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 rounded-2xl px-6 py-3 min-w-[100px] hover:text-blue-700 dark:hover:text-blue-300 tap-highlight-transparent active:opacity-80 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-label-lg text-label-lg mt-1">พูดคุย</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-6 py-3 hover:text-blue-700 dark:hover:text-blue-300 tap-highlight-transparent active:opacity-80 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-lg text-label-lg mt-1">รายงาน</span>
+</button>
+</nav>
+</body></html>
